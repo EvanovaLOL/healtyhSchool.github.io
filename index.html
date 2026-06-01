@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy School</title>
+    <link rel="icon" type="image/png" href="imagenes/health.png">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-izquierdo">
+            <img src="imagenes/cecyto.gif" alt="Logo izquierdo">
+        </div>
+        <div class="titulo-centrado">
+            <h1>Healthy School</h1>
+        </div>
+        <div class="header-derecho-grupo">
+            <button id="btn-tema" class="btn-tema-header" onclick="alternarTema()">
+                <img id="icono-tema" src="imagenes/luna.png" alt="Modo Oscuro" style="width: 55px; object-fit: contain;">
+            </button>
+            <div class="logo-derecho">
+                <img src="imagenes/cecytem.png" alt="Logo derecho">
+            </div>
+        </div>
+    </header>
+
+    <div class="contenedor">
+
+        <nav>
+            <ul>
+                <li><a href="#" onclick="cambiarSeccion('inicio')">Inicio</a></li>
+                <li><a href="#" onclick="cambiarSeccion('pausas')">Pausas Activas</a></li>
+                <li><a href="#" onclick="cambiarSeccion('logros')">Logros</a></li>
+                <li><a href="#" onclick="cambiarSeccion('imc')">IMC</a></li>
+            </ul>
+            </nav>
+
+        <main>
+            <section id="sec-inicio" class="seccion-activa">
+                <div class="bienvenida-header">
+                    <div>
+                        <h1>Bienvenido a Healthy School</h1>
+                        <p class="subtitulo">Una Aplicacion web en la que puedes mejorar tu salud o mantener una salud estable sin perder el enfoque y de una manera divertida dejando atras el sedentarismo.</p>
+                    </div>
+                    <img src="imagenes/companoinCube.png" alt="Compañero Cubo" class="img-bienvenida">
+                        
+                </div>
+<h2 class="titulo-bienvenida-dash">Conoce más sobre quiénes somos y qué ofrecemos:</h2>
+                <div class="dashboard-grid">
+
+
+                <div class="dashboard-grid">
+
+    <!-- Tarjeta 1 -->
+    <div class="tarjeta-dash">
+        <h3>¿Quiénes somos?</h3>
+        <p>Somos un grupo de estudiantes que tiene como propósito ayudar a nuestra salud escolar. Para lograr esto, decidimos crear una app web que ayude a los estudiantes y profesores a tener una salud sana y digna.</p>
+    </div>
+
+    <!-- Tarjeta 2 -->
+    <div class="tarjeta-dash">
+        <h3>Estado del IMC</h3>
+        <p>Monitorea tu Índice de Masa Corporal. Introduce tu peso y altura para verificar que tu salud esté en orden.</p>
+    </div>
+
+    <!-- Tarjeta 3 -->
+    <div class="tarjeta-dash">
+        <h3>Pausas Activas</h3>
+        <p>¿Mucho tiempo sentado? Desbloquea dinámicas de movimiento con tus compañeros o ejercicios de respiración.</p>
+    </div>
+
+    <!-- Tarjeta 4 -->
+    <div class="tarjeta-dash">
+        <h3>Tus Logros</h3>
+        <p>Revisa cuántos logros has completado con los retos semanales.</p>
+    </div>
+
+</div>
+            </section>
+
+            <section id="sec-imc" class="seccion-oculta">
+                <h2>Calculadora de Índice de Masa Corporal (IMC)</h2>
+                <div class="tarjeta">
+                    <div class="campo">
+                        <label>Peso (kg):</label>
+                        <input type="number" id="peso" placeholder="Ej. 70" step="0.1">
+                    </div>
+                    <div class="campo">
+                        <label>Altura (cm):</label>
+                        <input type="number" id="altura" placeholder="Ej. 175">
+                    </div>
+                    <button class="btn-principal" onclick="calcularIMC()">Calcular Estado</button>
+                    <div id="resultado-imc" class="resultado"></div>
+                </div>
+            </section>
+
+            <section id="sec-pausas" class="seccion-oculta">
+                <h2>Pausas Activas: Selecciona tu estado actual</h2>
+                <p style="margin-bottom: 20px;">¿Cómo te sientes en este momento? Elige una opción para desbloquear tu desafío semanal:</p>
+                
+                <div class="botones-estado">
+                    <button class="btn-estado apatico" onclick="mostrarReto('apatico')"> Apático (Sin Energía)</button>
+                    <button class="btn-estado estresado" onclick="mostrarReto('estresado')"> Estresado (Saturado)</button>
+                    <button class="btn-estado hiperactivo" onclick="mostrarReto('hiperactivo')"> Hiperactivo (Demaciada Energia)</button>
+                </div>
+
+                <div id="contenedor-reto" class="tarjeta seccion-oculta">
+                    <h3 id="reto-titulo"></h3>
+                    <p id="reto-descripcion" style="margin: 15px 0; line-height: 1.6;"></p>
+                    <button class="btn-principal" id="btn-completar" onclick="completarRetoActual()">¡¡¡Reto Completado!!!</button>
+                </div>
+            </section>
+
+            <section id="sec-logros" class="seccion-oculta">
+                <h2>Logros Obtenidos (<span id="total-logros">0</span>/3)</h2>
+                <p>Desbloquea desafíos en las Pausas Activas para ganar CreeperCoins.</p>
+                
+                <div class="lista-logros">
+                    <div class="logro-bloque bloqueado" id="logro-apatico">
+                        <div>
+                            <h4>Speed 255</h4>
+                            <p>¡Corres como si fueras un cheater!.</p>
+                        </div>
+                    </div>
+                    <div class="logro-bloque bloqueado" id="logro-estresado">
+                        <div>
+                            <h4>Soo Sweet</h4>
+                            <p>Remueve los efectos negativos. Dos minutos de respiración profunda sin obtener bad omen.</p>
+                        </div>
+                    </div>
+                    <div class="logro-bloque bloqueado" id="logro-hiperactivo">
+                        <div>
+                            <h4>Zombie Doctor</h4>
+                            <p>Curaste a tus padres o amigos de la infeccion celular. ¡Has dominado la alquimia!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <div id="modal-logro" class="modal-fondo seccion-oculta">
+        <div class="modal-tarjeta">
+            <div class="modal-icono">🏆</div>
+            <h3>¡Logro Obtenido!</h3>
+            <p id="modal-mensaje">Revisa tu pestaña de logros para reclamar tu recompensa.</p>
+            <button class="btn-principal" onclick="cerrarModalLogro()">¡De acuerdo!</button>
+        </div>
+    </div>
+
+    <script>
+        function cambiarSeccion(idSeccion) {
+            const secciones = ['inicio', 'pausas', 'logros', 'imc'];
+            secciones.forEach(sec => {
+                document.getElementById(`sec-${sec}`).className = 'seccion-oculta';
+            });
+            document.getElementById(`sec-${idSeccion}`).className = 'seccion-activa';
+        }
+
+        function calcularIMC() {
+            const peso = parseFloat(document.getElementById('peso').value);
+            const alturaCm = parseFloat(document.getElementById('altura').value);
+            const resultadoDiv = document.getElementById('resultado-imc');
+            resultadoDiv.style.color = ""; 
+            resultadoDiv.classList.remove('error-imc');
+
+            if (!peso || !alturaCm) {
+                resultadoDiv.innerHTML = "Por favor, llena ambos campos con datos válidos.";
+                resultadoDiv.classList.add('error-imc');
+                return;
+            }
+
+            const alturaM = alturaCm / 100;
+            const imc = peso / (alturaM * alturaM);
+            let clasificacion = "";
+
+            if (imc < 18.5) clasificacion = "Tienes Bajo peso (Necesitas comer más papas cocinadas por Ale_Rawwn)";
+            else if (imc < 25) clasificacion = "Tu Peso saludable (Tu saturacion esta completa :] )";
+            else if (imc < 30) clasificacion = "Tienes Sobrepeso (Cuidadito con esos Salmones)";
+            else clasificacion = "Tienes Obesidad (Hay que dejar de usar las elytras y usar mas los pies)";
+            resultadoDiv.innerHTML = `<strong>Tu IMC es: ${imc.toFixed(2)}</strong><br>${clasificacion}`;
+        }
+
+        let retoSeleccionadoActualmente = '';
+        const logrosDesbloqueados = { apatico: false, estresado: false, hiperactivo: false };
+
+        const bancoRetos = {
+            apatico: {
+                titulo: "Reto de Cooperación: ¡Slime Party!",
+                desc: "<strong>Dinámica Obligatoria grupal:</strong> Todo el salón debe ponerse de pie inmediatamente. Durante 1 minuto van a realizar jumping jacks. ¡Que nadie se queda AFK!"
+            },
+            estresado: {
+                titulo: "Conexión Mente Cuerpo: El Templo de Notch",
+                desc: "<strong>Dinámica individual o grupal:</strong> Cierra los ojos. Inhala durante 4 segundos, retén 4 segundos y exhala en 4 segundos. Repite este ciclo durante dos minutos para limpiar el lag mental."
+            },
+            hiperactivo: {
+                titulo: "Reto Fuera de la Pantalla: Crafteo Familiar o Social",
+                desc: "<strong>Dinámica:</strong> Deja esta pantalla de lado. Si estás en casa, invita a tus padres (o compañeros si estás en el salón) a dejar el celular por dos minutos. Todos juntos estiren los brazos hacia el techo tratando de tocar las nubes."
+            }
+        };
+
+        function mostrarReto(estado) {
+            retoSeleccionadoActualmente = estado;
+            const reto = bancoRetos[estado];
+            
+            document.getElementById('reto-titulo').innerText = reto.titulo;
+            document.getElementById('reto-descripcion').innerHTML = reto.desc;
+            
+            const contenedor = document.getElementById('contenedor-reto');
+            contenedor.className = 'tarjeta';
+        }
+
+        function completarRetoActual() {
+            const modal = document.getElementById('modal-logro');
+            const modalMensaje = document.getElementById('modal-mensaje');
+
+            if (retoSeleccionadoActualmente && !logrosDesbloqueados[retoSeleccionadoActualmente]) {
+                logrosDesbloqueados[retoSeleccionadoActualmente] = true;
+                
+                const bloqueLogro = document.getElementById(`logro-${retoSeleccionadoActualmente}`);
+                bloqueLogro.classList.remove('bloqueado');
+                bloqueLogro.classList.add('desbloqueado');
+                
+                const total = Object.values(logrosDesbloqueados).filter(Boolean).length;
+                document.getElementById('total-logros').innerText = total;
+
+                modalMensaje.innerText = "¡LOGRO OBTENIDO! Revisa tu pestaña de logros para reclamar tu recompensa.";
+                modal.className = 'modal-fondo seccion-activa';
+                
+                document.getElementById('contenedor-reto').className = 'tarjeta seccion-oculta';
+            } else {
+                modalMensaje.innerText = "Ya habías completado este desafío, ¡pero excelente esfuerzo por mantenerte activo!";
+                modal.className = 'modal-fondo seccion-activa';
+            }
+        }
+
+        function cerrarModalLogro() {
+            document.getElementById('modal-logro').className = 'modal-fondo seccion-oculta';
+        }
+
+        function alternarTema() {
+        const htmlElement = document.documentElement;
+        const icono = document.getElementById('icono-tema');
+        
+        if (htmlElement.getAttribute('data-theme') === 'dark') {
+            htmlElement.removeAttribute('data-theme');
+            icono.src = "imagenes/luna.png";
+            icono.alt = "Modo Oscuro";
+            icono.style.width = "55px";
+        } else {
+            htmlElement.setAttribute('data-theme', 'dark');
+            icono.src = "imagenes/sol.png";
+            icono.alt = "Modo Claro";
+            icono.style.width = "40px";
+        }
+    }
+    </script>
+</body>
+</html>
